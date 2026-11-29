@@ -9,6 +9,7 @@ import { useAccess } from '@/hooks/useAccess';
 import { LockedSection, LOCKED_COPY } from '@/components/LockedSection';
 import { SampleBanner } from '@/components/SampleBanner';
 import { QuestionGrid } from '@/components/QuestionGrid';
+import { RecallModeSwitch } from '@/components/RecallModeSwitch';
 
 const DIFFICULTIES = ['', 'easy', 'medium', 'hard'];
 
@@ -424,6 +425,7 @@ export const Recall = () => {
               <p className="text-slate-500 text-sm mt-1">
                 Questions recalled by past candidates, grouped by exam sitting.
               </p>
+              <RecallModeSwitch />
             </div>
 
             {!accessLoading && !sections.recall && batches.some((b) => !b.is_free) && (

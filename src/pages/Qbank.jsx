@@ -126,7 +126,15 @@ const SubjectCard = ({ title, subtitle, total, available, answered, correct, has
   );
 };
 
-export const QBank = () => {
+// Also mounted for the subject-wise recall (source_type 'recall_subjectwise',
+// gated by the recall section) — same subject → topic → practice flow.
+export const QBank = ({
+  sourceType = 'qbank',
+  section = 'qbank',
+  title = 'Question Bank',
+  intro = 'Pick a subject and work through every question in it, with full explanations.',
+  headerExtra = null,
+}) => {
   const { sections, samples, loading: accessLoading } = useAccess();
 
   // QBank is one bank practised subject by subject — which upload a question
@@ -181,7 +189,7 @@ export const QBank = () => {
     ...(topicId && topicId !== ALL_TOPICS ? { topic_id: topicId } : {}),
     ...(only ? { only, practice_scope: practiceScope } : {}),
   };
-  const subjectName = subjects.find((s) => s.id === subjectId)?.name ?? 'Question Bank';
+  const subjectName = subjects.find((s) => s.id === subjectId)?.name ?? title;
   const groupName = isAllSubjects
     ? 'All subjects'
     : topicId === ALL_TOPICS
@@ -192,7 +200,7 @@ export const QBank = () => {
     : only === 'incorrect' ? `${groupName} · Incorrect` : groupName;
 
   const loadSubjects = useCallback(() => {
-    return getQuestionSubjects({ source_type: 'qbank' })
+    return getQuestionSubjects({ source_type: sourceType })
       .then((res) => {
         setSubjects(res.data?.data?.subjects ?? []);
         setAllSubjects(res.data?.data?.all_subjects ?? null);
@@ -202,13 +210,13 @@ export const QBank = () => {
         setAllSubjects(null);
       })
       .finally(() => setSubjectsLoaded(true));
-  }, []);
+  }, [sourceType]);
 
   const loadBookmarks = useCallback(() => {
-    return getQuestionIds({ source_type: 'qbank', only: 'bookmarked' })
+    return getQuestionIds({ source_type: sourceType, only: 'bookmarked' })
       .then((res) => setBookmarkedIds(new Set(res.data?.data ?? [])))
       .catch(() => { /* bookmarks are optional; the stars just stay empty */ });
-  }, []);
+  }, [sourceType]);
 
   useEffect(() => {
     if (subjectId === null) {
@@ -220,10 +228,10 @@ export const QBank = () => {
   useEffect(() => {
     if (subjectId === null || isAllSubjects || topicId !== null) return;
     setSubjectTopics(null);
-    getQuestionTopics({ source_type: 'qbank', subject_id: subjectId })
+    getQuestionTopics({ source_type: sourceType, subject_id: subjectId })
       .then((res) => setSubjectTopics(res.data?.data ?? { subject: null, topics: [] }))
       .catch(() => setSubjectTopics({ subject: null, topics: [] }));
-  }, [subjectId, isAllSubjects, topicId]);
+  }, [sourceType, subjectId, isAllSubjects, topicId]);
 
   const loadQuestionIds = useCallback(async () => {
     setLoading(true);
@@ -234,8 +242,8 @@ export const QBank = () => {
     setCheckResult(null);
     try {
       const [idsRes, progressRes] = await Promise.all([
-        getQuestionIds({ source_type: 'qbank', ...practiceFilter }),
-        getPracticeProgress({ source_type: 'qbank', ...practiceFilter, practice_scope: practiceScope })
+        getQuestionIds({ source_type: sourceType, ...practiceFilter }),
+        getPracticeProgress({ source_type: sourceType, ...practiceFilter, practice_scope: practiceScope })
           .catch(() => null),
       ]);
 
@@ -257,7 +265,7 @@ export const QBank = () => {
     finally { setLoading(false); }
     // practiceFilter and practiceScope are derived from subjectId, topicId and only.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [subjectId, topicId, only]);
+  }, [sourceType, subjectId, topicId, only]);
 
   useEffect(() => {
     if (isPractising) loadQuestionIds();
@@ -303,7 +311,7 @@ export const QBank = () => {
     if (loading || !currentId || questionsById[currentId]) return;
     let isCancelled = false;
     getQuestions({
-      source_type: 'qbank',
+      source_type: sourceType,
       ...practiceFilter,
       is_active: true,
       limit: PAGE_SIZE,
@@ -325,7 +333,7 @@ export const QBank = () => {
       .catch(() => { /* the spinner stays; moving on retries */ });
     return () => { isCancelled = true; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [loading, currentId, currentIdx, questionsById]);
+  }, [sourceType, loading, currentId, currentIdx, questionsById]);
 
   const score = useMemo(() => {
     let correct = 0, wrong = 0;
@@ -382,7 +390,7 @@ export const QBank = () => {
   const handleStartOver = async () => {
     setResetting(true);
     try {
-      await resetPracticeProgress({ source_type: 'qbank', ...practiceFilter, practice_scope: practiceScope });
+      await resetPracticeProgress({ source_type: sourceType, ...practiceFilter, practice_scope: practiceScope });
       setAnswered({});
       setCurrentIdx(0);
       setSelectedId(null);
@@ -435,14 +443,14 @@ export const QBank = () => {
 
   if (accessLoading) {
     return (
-      <DashboardLayout active="qbank">
+      <DashboardLayout active={section}>
         <div className="p-16 text-center text-sm text-slate-400">Loading…</div>
       </DashboardLayout>
     );
   }
 
-  const showingSamples = !sections.qbank && samples.qbank > 0;
-  const hasPlan = Boolean(sections.qbank);
+  const showingSamples = !sections[section] && samples[section] > 0;
+  const hasPlan = Boolean(sections[section]);
 
   // ── Subject picker ──────────────────────────────────────────────────────────
   if (subjectsLoaded && subjectId === null) {
@@ -454,15 +462,14 @@ export const QBank = () => {
     };
 
     return (
-      <DashboardLayout active="qbank">
-        {showingSamples && <SampleBanner count={samples.qbank} noun="questions" />}
+      <DashboardLayout active={section}>
+        {showingSamples && <SampleBanner count={samples[section]} noun="questions" />}
         <div className="min-h-full bg-slate-50 py-6 px-4">
           <div className="max-w-5xl mx-auto">
             <div className="mb-6">
-              <h1 className="text-2xl font-bold text-slate-900">Question Bank</h1>
-              <p className="text-slate-500 text-sm mt-1">
-                Pick a subject and work through every question in it, with full explanations.
-              </p>
+              <h1 className="text-2xl font-bold text-slate-900">{title}</h1>
+              <p className="text-slate-500 text-sm mt-1">{intro}</p>
+              {headerExtra}
             </div>
 
             {!hasPlan && bankTotals.available < bankTotals.total && (
@@ -558,8 +565,8 @@ export const QBank = () => {
     const subjectSummary = subjectTopics?.subject;
 
     return (
-      <DashboardLayout active="qbank">
-        {showingSamples && <SampleBanner count={samples.qbank} noun="questions" />}
+      <DashboardLayout active={section}>
+        {showingSamples && <SampleBanner count={samples[section]} noun="questions" />}
         <div className="min-h-full bg-slate-50 py-6 px-4">
           <div className="max-w-5xl mx-auto">
             <button
@@ -623,8 +630,8 @@ export const QBank = () => {
   }
 
   return (
-    <DashboardLayout active="qbank">
-      {showingSamples && <SampleBanner count={samples.qbank} noun="questions" />}
+    <DashboardLayout active={section}>
+      {showingSamples && <SampleBanner count={samples[section]} noun="questions" />}
       <Lightbox src={lightboxSrc} onClose={() => setLightboxSrc(null)} />
       <div className="flex h-full overflow-hidden">
         <div className="flex-1 flex flex-col overflow-hidden bg-slate-50">

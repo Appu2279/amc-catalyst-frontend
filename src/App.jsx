@@ -27,6 +27,7 @@ import { Flashcards } from '@/pages/Flashcards';
 import { Notes } from '@/pages/Notes';
 import { GuidelineUpdates } from '@/pages/GuidelineUpdates';
 import { Recall } from '@/pages/Recall';
+import { RecallModeSwitch } from '@/components/RecallModeSwitch';
 import { MockExam } from '@/pages/MockExam';
 import { MockExamSession } from '@/pages/MockExamSession';
 import { MockExamResult } from '@/pages/MockExamResult';
@@ -138,6 +139,20 @@ export const App = () => (
             {/* Any plan unlocks it; free items open to every signed-in student. */}
             <Route path="/guideline-updates" element={<GuidelineUpdates />} />
             <Route path="/recall" element={<Recall />} />
+            {/* key: a fresh instance, so no QBank state carries over from /qbank. */}
+            <Route
+              path="/recall/subjects"
+              element={
+                <QBank
+                  key="recall-subjectwise"
+                  sourceType="recall_subjectwise"
+                  section="recall"
+                  title="Recall Practice"
+                  intro="The 2026 recalls arranged by subject and subspecialty, with full explanations."
+                  headerExtra={<RecallModeSwitch />}
+                />
+              }
+            />
             <Route path="/flashcards" element={<Flashcards />} />
             <Route path="/mock-exam" element={<MockExam />} />
             <Route path="/pathway-guide" element={<RegistrationPathway />} />

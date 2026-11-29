@@ -17,7 +17,7 @@ import { Plus, Pencil, Trash2, ToggleLeft, ToggleRight, Search, ChevronLeft, Che
 
 // ── Constants ─────────────────────────────────────────────────────────────────
 const DIFFICULTIES = ['easy', 'medium', 'hard'];
-const SOURCE_TYPES = ['qbank', 'recall', 'mock', 'previous_year'];
+const SOURCE_TYPES = ['qbank', 'recall', 'recall_subjectwise', 'mock', 'previous_year'];
 const QUESTION_TYPES = ['single_choice', 'multiple_choice', 'true_false', 'image_based'];
 const OPT_KEYS = ['A', 'B', 'C', 'D', 'E', 'F'];
 
@@ -79,6 +79,7 @@ const Badge = ({ children, color }) => {
     hard: 'bg-red-100 text-red-700',
     qbank: 'bg-blue-100 text-blue-700',
     recall: 'bg-purple-100 text-purple-700',
+    recall_subjectwise: 'bg-fuchsia-100 text-fuchsia-700',
     mock: 'bg-amber-100 text-amber-700',
     previous_year: 'bg-teal-100 text-teal-700',
   };

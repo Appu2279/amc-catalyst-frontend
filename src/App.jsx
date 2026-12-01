@@ -35,6 +35,7 @@ import { Profile } from '@/pages/Profile';
 import { RegistrationPathway } from '@/pages/RegistrationPathway';
 import { RouteMap } from '@/pages/RouteMap';
 import { ClassPresentations } from '@/pages/ClassPresentations';
+import { ClinicalSimulator } from '@/pages/ClinicalSimulator';
 import { LiveExam } from '@/pages/LiveExam';
 import { LiveExamSession } from '@/pages/LiveExamSession';
 import { LiveExamResultsIndex, LiveExamPublicResults } from '@/pages/LiveExamResults';
@@ -158,6 +159,8 @@ export const App = () => (
             <Route path="/pathway-guide" element={<RegistrationPathway />} />
             <Route path="/pathway-guide/route-map" element={<RouteMap />} />
             <Route path="/class-presentations" element={<ClassPresentations />} />
+            {/* Full screen, its own space: no dashboard nav. */}
+            <Route path="/simulator" element={<ClinicalSimulator />} />
             {/* Live exam: open to every signed-in student, no plan needed. */}
             <Route path="/live-exam" element={<LiveExam />} />
             <Route path="/live-exam/session" element={<LiveExamSession />} />

@@ -1,0 +1,219 @@
+/*
+ * Midnight Pro skin for the Clinical Simulator page.
+ *
+ * Layered over the simulator's own stylesheet when the page is opened (see
+ * ClinicalSimulator.jsx), so the simulator build stays untouched and every
+ * new station batch picks this up. Only styling lives here: illustrations,
+ * stations, timers and behaviour are the simulator's own.
+ * Tokens: navy #0a0d14, violet #8b5cf6, cyan #22d3ee, orange #fb923c for
+ * below-pass, Poppins with Geist Mono for numbers and labels.
+ */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap');
+
+/* :root x3 outranks the page's light, dark and prefers-color-scheme blocks: always dark. */
+:root:root:root {
+  color-scheme: dark;
+  --page: #0a0d14; --bg: transparent; --surface: #121826; --sunk: #1a2133; --line: #242c3f;
+  --ink: #eef1f8; --muted: #8d97ad; --accent: #8b5cf6; --bar: #22d3ee; --accent-ink: #ffffff;
+  --accent-soft: rgba(139, 92, 246, 0.16);
+  --signal: #fbbf24; --signal-soft: rgba(251, 191, 36, 0.12);
+  --crit: #fb923c; --crit-soft: rgba(251, 146, 60, 0.13);
+  --pass: #34d399; --pass-soft: rgba(52, 211, 153, 0.13); --live: #22d3ee;
+  --patient: #171e2f; --examiner: #151b2a; --cand: #6d4ed8; --frame1: #0b0f1a; --frame2: #1a2133;
+  --f-display: 'Poppins', system-ui, sans-serif;
+  --f-body: 'Poppins', system-ui, sans-serif;
+  --f-mono: 'Geist Mono', ui-monospace, Menlo, monospace;
+  --r: 18px;
+  --glow: 0 0 0 1px rgba(139, 92, 246, 0.45), 0 18px 48px -18px rgba(34, 211, 238, 0.45);
+  --grad: linear-gradient(135deg, #8b5cf6 0%, #6366f1 45%, #22d3ee 100%);
+}
+
+/* ── canvas ─────────────────────────────────────────────────────────────── */
+html {
+  background:
+    radial-gradient(1100px 600px at 8% -10%, rgba(139, 92, 246, 0.20), transparent 60%),
+    radial-gradient(900px 520px at 100% 0%, rgba(34, 211, 238, 0.12), transparent 60%),
+    radial-gradient(800px 600px at 50% 110%, rgba(99, 102, 241, 0.10), transparent 60%),
+    #0a0d14;
+  background-attachment: fixed;
+  min-height: 100%;
+}
+body { background: transparent; font-size: 14.5px; letter-spacing: 0.005em; scrollbar-color: #2a3247 transparent; }
+body::before { background: transparent; }
+.wrap { max-width: 1280px; margin: 8px auto 48px; background: none; border: 0; border-radius: 0; }
+::selection { background: rgba(139, 92, 246, 0.45); }
+
+/* ── type ───────────────────────────────────────────────────────────────── */
+h1, h2, h3 { font-weight: 600; letter-spacing: -0.015em; }
+h1 { font-weight: 700; }
+.label, .eyebrow, .msg .who, .clock .phase, .task summary, .transcript summary, .chip, .sid, .acard .ak {
+  font-family: var(--f-mono); letter-spacing: 0.06em;
+}
+.label, .eyebrow { color: #a78bfa; font-weight: 500; }
+.brand .label { color: #67e8f9; }
+.brand h1, .rhead h1, .brief h1, .ahero h2 {
+  background: linear-gradient(90deg, #ffffff 0%, #ddd6fe 55%, #a5f3fc 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.mono, .time, .ring b, .dial b, .stat b, .anum b, .consult .time, .clock .time { font-family: var(--f-mono); }
+
+/* ── header ─────────────────────────────────────────────────────────────── */
+.top { border-bottom-color: var(--line); }
+.top .hero { border-radius: 20px; box-shadow: var(--glow); }
+.brand .logo { filter: drop-shadow(0 4px 18px rgba(139, 92, 246, 0.45)); }
+.toggle { color: var(--muted); }
+.toggle input { accent-color: #8b5cf6; }
+
+/* ── buttons, pills, chips ──────────────────────────────────────────────── */
+.btn { border-radius: 12px; background: var(--sunk); border-color: var(--line); font-weight: 500; transition: border-color .15s, box-shadow .15s, transform .15s; }
+.btn:hover { border-color: rgba(139, 92, 246, 0.6); }
+.btn.primary { background: var(--grad); border: 0; color: #fff; font-weight: 600; box-shadow: 0 10px 30px -10px rgba(139, 92, 246, 0.8); }
+.btn.primary:hover { filter: brightness(1.08); transform: translateY(-1px); }
+.btn.ghost { background: transparent; }
+.btn.danger { color: #fb923c; border-color: rgba(251, 146, 60, 0.55); background: rgba(251, 146, 60, 0.08); }
+.filters button, .anav button, .chips button, .seg {
+  border-color: var(--line); background: var(--surface); color: var(--muted); font-weight: 500;
+}
+.filters button[aria-pressed="true"], .anav button[aria-current="page"], .seg button[aria-pressed="true"] {
+  background: var(--grad); color: #fff; border-color: transparent; box-shadow: 0 6px 20px -8px rgba(139, 92, 246, 0.9);
+}
+.chips button:hover { border-color: #22d3ee; color: #67e8f9; }
+.anav { border-bottom-color: var(--line); }
+.chip { background: var(--sunk); color: #aab3c7; font-weight: 500; font-size: 0.7rem; }
+.chip.paa { background: var(--accent-soft); color: #c4b5fd; }
+.guide .gbtn { background: var(--grad); }
+
+/* ── cards and panels ───────────────────────────────────────────────────── */
+.door, .panel, .card, .sec, .instr, .live, .verdict, .acard, .ahero, .rlist, .guide, .trow, .rrow, .reading-big, .brief {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0) 40%), var(--surface);
+  border-color: var(--line);
+}
+.door { border-radius: 20px; }
+.door:hover, .acard:hover { transform: translateY(-3px); box-shadow: var(--glow); border-color: transparent; }
+.door .art { background: var(--frame1); }
+.door h3 { font-size: 1.02rem; }
+.door .idrow { align-items: flex-start; }
+.door .sid { font-size: 0.68rem; letter-spacing: 0.02em; line-height: 1.5; }
+.stat, .anum div, .door-plan div, .task, .bpreview, .mic { background: var(--sunk); }
+.banner { background: var(--accent-soft); border-color: rgba(139, 92, 246, 0.45); color: #ddd6fe; }
+.banner[data-kind="crit"] { background: var(--crit-soft); border-color: rgba(251, 146, 60, 0.5); color: #fed7aa; }
+.akey { border-left-color: #22d3ee; background: rgba(34, 211, 238, 0.08); }
+
+/* ── station room ───────────────────────────────────────────────────────── */
+.bsteps li::before { background: var(--grad); box-shadow: 0 6px 18px -6px rgba(139, 92, 246, 0.9); }
+.bsteps li:not(:last-child)::after { background: linear-gradient(#8b5cf6, rgba(34, 211, 238, 0.2)); }
+.rdoor { border-color: var(--line); box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.8); }
+.ring .trk { stroke: var(--sunk); }
+.ring .arc { stroke: #22d3ee; filter: drop-shadow(0 0 6px rgba(34, 211, 238, 0.7)); }
+.ring b, .consult .time, .clock .time { color: #e0f7fb; text-shadow: 0 0 24px rgba(34, 211, 238, 0.45); }
+.consult.low .time, .clock.low .time { color: #fbbf24; text-shadow: 0 0 24px rgba(251, 191, 36, 0.45); }
+.pbar, .track { background: var(--sunk); }
+.pbar i, .track .fill, .bar i, .dbar .bar i { background: var(--grad); }
+.frame, .exav { box-shadow: 0 0 0 1px var(--line), 0 24px 60px -30px rgba(0, 0, 0, 0.9); }
+.frame.speaking, .exav.speaking { box-shadow: 0 0 0 2px #22d3ee, 0 0 0 8px rgba(34, 211, 238, 0.14), 0 0 40px rgba(34, 211, 238, 0.25); }
+.wave { background: rgba(139, 92, 246, 0.9); }
+.status.listen .dot, .mic.on .dot { background: #22d3ee; box-shadow: 0 0 10px #22d3ee; }
+.msg { border-radius: 16px; }
+.msg.cand { background: linear-gradient(135deg, #7c3aed, #4f46e5); color: #fff; border-bottom-right-radius: 6px; }
+.msg.pat, .msg.exam { border-color: var(--line); border-bottom-left-radius: 6px; }
+.msg.exam { background: rgba(34, 211, 238, 0.07); border-color: rgba(34, 211, 238, 0.22); }
+.msg.sys { color: #fbbf24; font-family: var(--f-mono); font-weight: 500; font-size: 0.75rem; }
+.row textarea, .instr textarea, .side2 textarea, .rside textarea, .reading-big textarea, .atools input, .atools select, .code input {
+  background: #0d121d; border-color: var(--line); color: var(--ink); border-radius: 12px;
+}
+.row textarea:focus, .side2 textarea:focus { border-color: #8b5cf6; box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.2); outline: none; }
+.timeup { background: rgba(10, 13, 20, 0.88); backdrop-filter: blur(6px); }
+.timeup b { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* ── examiner report ────────────────────────────────────────────────────── */
+.dial { border-width: 5px; background: radial-gradient(circle, rgba(255, 255, 255, 0.04), transparent 70%); }
+.dial.pass { border-color: #34d399; box-shadow: 0 0 30px -6px rgba(52, 211, 153, 0.6); }
+.dial.fail { border-color: #fb923c; box-shadow: 0 0 30px -6px rgba(251, 146, 60, 0.6); }
+.step .ic.y { background: var(--pass-soft); color: #34d399; }
+.step .ic.n { background: var(--crit-soft); color: #fb923c; }
+.crit { border-left-color: #f87171; }
+.spark i { background: #fb923c; }
+.spark i.p { background: #34d399; }
+.fix .say, .say { background: rgba(139, 92, 246, 0.1); border-left: 2px solid #8b5cf6; }
+.model dt { color: #67e8f9; }
+
+
+/* ── app shell: left sidebar on desktop ─────────────────────────────────────
+ * The section tabs (one app: Home, Guide, the station library, topics with
+ * Practise buttons, the dashboard of attempts...) become a fixed sidebar with
+ * the logo on top. Inside a station there is no section bar, so :has() drops
+ * the sidebar and the room gets the whole screen. Phones keep the tab strip. */
+@media (min-width: 900px) {
+  body:has(.anav) { padding-left: 252px; }
+  body:has(.anav) .wrap { max-width: none; margin: 0; padding: 0 clamp(20px, 3vw, 40px) 48px; }
+
+  .anav {
+    position: fixed; z-index: 20; top: 0; left: 0; bottom: 0; width: 252px;
+    flex-direction: column; gap: 2px; margin: 0; padding: 132px 12px 24px; overflow-y: auto;
+    background: rgba(9, 12, 19, 0.92); backdrop-filter: blur(12px);
+    border-right: 1px solid var(--line); border-bottom: 0;
+  }
+  .anav::before {
+    content: 'Sections'; font-family: var(--f-mono); font-size: 0.66rem; letter-spacing: 0.14em;
+    text-transform: uppercase; color: #5b6478; padding: 0 12px 8px;
+  }
+  .anav button {
+    display: flex; align-items: center; gap: 11px; width: 100%; text-align: left; white-space: normal;
+    border: 0; background: transparent; color: #9aa3b8; border-radius: 10px; padding: 9px 12px;
+    font-size: 0.86rem; font-weight: 500; box-shadow: none; line-height: 1.3;
+  }
+  .anav button::before {
+    content: ''; flex: none; width: 18px; height: 18px; background: currentColor;
+    -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat;
+  }
+  .anav button:hover { background: rgba(255, 255, 255, 0.04); color: #e5e9f2; }
+  .anav button[aria-current="page"] {
+    background: linear-gradient(90deg, rgba(139, 92, 246, 0.22), rgba(34, 211, 238, 0.06));
+    color: #fff; box-shadow: inset 3px 0 0 #8b5cf6;
+  }
+  .anav button[aria-current="page"]::before { background: #67e8f9; }
+
+  /* logo block pinned to the top of the sidebar */
+  .top .brand {
+    position: fixed; z-index: 21; top: 0; left: 0; width: 252px; height: 120px;
+    padding: 18px 18px 0; gap: 12px; align-items: center; border-right: 1px solid var(--line);
+    background: rgba(9, 12, 19, 0.92);
+  }
+  .brand .logo { width: 58px; }
+  .brand h1 { font-size: 1rem; line-height: 1.25; }
+  .brand .label { font-size: 0.56rem; letter-spacing: 0.04em; white-space: nowrap; }
+  .brand p.sub { display: none; }
+
+  /* the header becomes a slim settings bar over the content */
+  .top { align-items: center; padding: 14px 0; margin-bottom: 24px; gap: 12px; }
+  .top .lhs { flex: 1 1 auto; flex-direction: row; justify-content: flex-end; }
+  .settings { gap: 18px; }
+  .top .hero { display: none; }
+}
+/* tall screens: the header illustration sits at the foot of the sidebar */
+@media (min-width: 900px) and (min-height: 860px) {
+  .anav { padding-bottom: 210px; }
+  .top .hero {
+    display: block; position: fixed; z-index: 21; left: 16px; bottom: 16px; width: 220px;
+    border-radius: 16px; box-shadow: 0 0 0 1px var(--line), 0 16px 40px -16px rgba(139, 92, 246, 0.6);
+  }
+}
+@media (max-width: 899px) {
+  .anav { position: sticky; top: 0; z-index: 20; background: rgba(9, 12, 19, 0.92); backdrop-filter: blur(12px); padding-top: 10px; }
+  .anav button::before { display: none; }
+}
+@media (min-width: 900px) {
+  .anav button[data-go="home"] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 10.5 12 3l9 7.5'/%3E%3Cpath d='M5 9.5V21h14V9.5'/%3E%3Cpath d='M10 21v-6h4v6'/%3E%3C/svg%3E"); }
+  .anav button[data-go="guide"] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 4h7a3 3 0 0 1 3 3v14a2 2 0 0 0-2-2H2z'/%3E%3Cpath d='M22 4h-7a3 3 0 0 0-3 3v14a2 2 0 0 1 2-2h8z'/%3E%3C/svg%3E"); }
+  .anav button[data-go="library"] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 3v6a5 5 0 0 0 10 0V3'/%3E%3Cpath d='M10 14v2a5 5 0 0 0 10 0v-3'/%3E%3Ccircle cx='20' cy='11' r='2'/%3E%3C/svg%3E"); }
+  .anav button[data-go="topics"] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m12 3 9 5-9 5-9-5z'/%3E%3Cpath d='m3 13 9 5 9-5'/%3E%3C/svg%3E"); }
+  .anav button[data-go="algos"] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='6' cy='5' r='2'/%3E%3Ccircle cx='6' cy='19' r='2'/%3E%3Ccircle cx='18' cy='8' r='2'/%3E%3Cpath d='M6 7v10'/%3E%3Cpath d='M18 10c0 4-6 4-11 7'/%3E%3C/svg%3E"); }
+  .anav button[data-go="pcs"] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z'/%3E%3Cpath d='M8 8h8M8 12h5'/%3E%3C/svg%3E"); }
+  .anav button[data-go="recalls"] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E"); }
+  .anav button[data-go="strategies"] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Ccircle cx='12' cy='12' r='5'/%3E%3Ccircle cx='12' cy='12' r='1'/%3E%3C/svg%3E"); }
+  .anav button[data-go="dashboard"] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20V11M10 20V4M16 20v-6M22 20H2'/%3E%3C/svg%3E"); }
+  .anav button[data-go="resources"] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1'/%3E%3Cpath d='M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1'/%3E%3C/svg%3E"); }
+}
+
+/* ── focus ──────────────────────────────────────────────────────────────── */
+button:focus-visible, textarea:focus-visible, select:focus-visible, input:focus-visible { outline-color: #22d3ee; }

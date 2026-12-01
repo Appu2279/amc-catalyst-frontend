@@ -199,6 +199,7 @@ const SECTION_OPTIONS = [
   { key: 'mocks', label: 'Mock Exams' },
   { key: 'flashcards', label: 'Flashcards' },
   { key: 'online_classes', label: 'Online classes' },
+  { key: 'clinical_simulator', label: 'Clinical simulator' },
 ];
 
 const EMPTY_COURSE = {

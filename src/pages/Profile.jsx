@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import {
   User, Mail, Briefcase, Globe, GraduationCap, ChevronDown, Lock,
   Save, Loader2, Camera, Trash2, ShieldCheck, RotateCcw, Check,
-  Crown, CalendarDays, ArrowRight, Sparkles, Gift, Copy, Link2,
+  Crown, CalendarDays, ArrowRight, Sparkles, Gift, Copy, Link2, Stethoscope,
 } from 'lucide-react';
 import { DashboardLayout } from '@/components/layout/_DashboardLayout';
 import { PhoneInput, isValidPhone } from '@/components/PhoneInput';
@@ -88,6 +88,24 @@ const SECTION_LABELS = {
   mocks: 'Mock Exams',
   flashcards: 'Flashcards',
   online_classes: 'Online Classes',
+  clinical_simulator: 'Clinical Simulator',
+};
+
+// The way into the Clinical Simulator, a separate full-screen space. Only for
+// plans that include it; nothing is shown otherwise.
+const SimulatorSwitchCard = () => {
+  const { sections, loading } = useAccess();
+  if (loading || !sections.clinical_simulator) return null;
+  return (
+    <Card title="Clinical Simulator" subtitle="Practise AMC clinical stations with a simulated patient and examiner." icon={Stethoscope}>
+      <Link
+        to="/simulator"
+        className="inline-flex items-center gap-2 rounded-2xl bg-brand-violet px-5 py-3 text-sm font-bold text-white shadow-sm hover:brightness-110"
+      >
+        Switch to Clinical Simulator <ArrowRight className="w-4 h-4" />
+      </Link>
+    </Card>
+  );
 };
 
 const MembershipCard = () => {
@@ -555,6 +573,9 @@ export const Profile = () => {
 
         {/* ── Membership ────────────────────────────────────────────────────── */}
         <MembershipCard />
+
+        {/* ── Clinical Simulator ────────────────────────────────────────────── */}
+        <SimulatorSwitchCard />
 
         {/* ── Referral ──────────────────────────────────────────────────────── */}
         <ReferralCard />

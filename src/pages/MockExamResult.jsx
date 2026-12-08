@@ -119,7 +119,7 @@ export const MockExamResult = () => {
             <div className="divide-y divide-slate-100">
               {(result.attempt_questions ?? []).map((aq, i) => {
                 const userAnswer = aq.user_answer;
-                const skipped    = !userAnswer;
+                const skipped    = userAnswer?.selected_option_id == null;
                 const correct    = userAnswer?.is_correct;
 
                 // Options come from attempt result (admin-level — includes is_correct)
@@ -207,6 +207,11 @@ export const MockExamResult = () => {
                                 <span className={`flex-1 font-medium ${isCorrectOp ? 'text-green-800' : isUserPick ? 'text-red-700' : 'text-slate-600'}`}>
                                   {opt.option_text}
                                 </span>
+                                {isUserPick && (
+                                  <span className={`shrink-0 mt-0.5 rounded-full px-2 py-0.5 text-[11px] font-semibold ${isCorrectOp ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}`}>
+                                    Your answer
+                                  </span>
+                                )}
                                 {isCorrectOp  && <Check className="w-4 h-4 text-green-600 shrink-0 mt-1" />}
                                 {isUserPick && !isCorrectOp && <X className="w-4 h-4 text-red-500 shrink-0 mt-1" />}
                               </div>

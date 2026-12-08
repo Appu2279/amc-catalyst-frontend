@@ -81,6 +81,8 @@ export const getAttemptHistory     = (params) => axiosInstance.get('/analytics/h
 export const getPublishedMockTests = ()   => axiosInstance.get('/mock-tests');
 export const getMockTestInfo       = (id) => axiosInstance.get(`/mock-tests/${id}`);
 export const startMockTest         = (id) => axiosInstance.post(`/mock-tests/${id}/start`);
+// { [mock_test_id]: { in_progress, last_completed } } for the signed-in student.
+export const getMyMockAttempts     = ()   => axiosInstance.get('/mock-tests/my-attempts');
 
 // ── Attempts ──────────────────────────────────────────────────────────────────
 export const getAttempt       = (attemptId)       => axiosInstance.get(`/attempts/${attemptId}`);

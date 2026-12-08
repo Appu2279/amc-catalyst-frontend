@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { DashboardLayout } from '@/components/layout/_DashboardLayout';
-import { getPublishedMockTests, startMockTest } from '@/api/userService';
-import { Clock, FileText, Star, ArrowRight, Trophy, Sparkles, Lock } from 'lucide-react';
+import { getPublishedMockTests, startMockTest, getMyMockAttempts } from '@/api/userService';
+import { Clock, FileText, Star, ArrowRight, Trophy, Sparkles, Lock, Eye, RotateCcw, CheckCircle2 } from 'lucide-react';
 import { useAccess } from '@/hooks/useAccess';
 import { LockedSection, LOCKED_COPY } from '@/components/LockedSection';
 
@@ -12,6 +12,10 @@ export const MockExam = () => {
   const [loading, setLoading] = useState(true);
   const [starting, setStarting] = useState(null); // id of test being started
   const [error, setError]     = useState(null);
+  const [myAttempts, setMyAttempts] = useState({});
+  // Retaking starts a fresh attempt, so a stray click on a finished mock must
+  // not throw the student into a new timed exam: it asks first.
+  const [confirmRetake, setConfirmRetake] = useState(null); // id of test awaiting confirm
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -19,6 +23,10 @@ export const MockExam = () => {
       .then(res => setTests(res.data?.data ?? res.data ?? []))
       .catch(() => setError('Failed to load exams.'))
       .finally(() => setLoading(false));
+    // Without this the list still works, just with Start on every card.
+    getMyMockAttempts()
+      .then(res => setMyAttempts(res.data ?? {}))
+      .catch(() => {});
   }, []);
 
   const handleStart = async (test) => {
@@ -102,7 +110,9 @@ export const MockExam = () => {
             </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-              {tests.map(test => (
+              {tests.map(test => {
+                const { in_progress: inProgress, last_completed: lastCompleted } = myAttempts[test.id] ?? {};
+                return (
                 <div
                   key={test.id}
                   className="bg-white rounded-2xl border border-slate-200 p-6 hover:shadow-md transition-shadow flex flex-col"
@@ -146,10 +156,28 @@ export const MockExam = () => {
                     </p>
                   )}
 
-                  {/* An exam this student cannot sit must not offer to start —
+                  {inProgress ? (
+                    <button
+                      onClick={() => navigate(`/mock-exam/${test.id}/attempt/${inProgress.id}`)}
+                      className="mt-auto w-full flex items-center justify-center gap-2 py-2.5 text-sm font-semibold bg-violet-600 hover:bg-violet-700 text-white rounded-xl transition-colors"
+                    >
+                      Continue Test <ArrowRight className="w-4 h-4" />
+                    </button>
+                  ) : lastCompleted ? (
+                    <CompletedAttempt
+                      attempt={lastCompleted}
+                      canRetake={sections.mocks || test.is_free}
+                      isConfirming={confirmRetake === test.id}
+                      isStarting={starting === test.id}
+                      onReview={() => navigate(`/mock-exam/${test.id}/result/${lastCompleted.id}`)}
+                      onAskRetake={() => setConfirmRetake(test.id)}
+                      onCancelRetake={() => setConfirmRetake(null)}
+                      onRetake={() => { setConfirmRetake(null); handleStart(test); }}
+                    />
+                  ) : /* An exam this student cannot sit must not offer to start —
                       the server would refuse, and a button that errors reads as
-                      broken rather than as a paywall. */}
-                  {sections.mocks || test.is_free ? (
+                      broken rather than as a paywall. */
+                  sections.mocks || test.is_free ? (
                     <button
                       onClick={() => handleStart(test)}
                       disabled={starting === test.id}
@@ -171,11 +199,69 @@ export const MockExam = () => {
                     </Link>
                   )}
                 </div>
-              ))}
+                );
+              })}
             </div>
           )}
         </div>
       </div>
     </DashboardLayout>
+  );
+};
+
+// A finished mock stays reviewable until the student chooses to sit it again;
+// a retake is a new attempt, so the earlier one is kept, not wiped.
+const CompletedAttempt = ({ attempt, canRetake, isConfirming, isStarting, onReview, onAskRetake, onCancelRetake, onRetake }) => {
+  const answered = attempt.total_correct + attempt.total_wrong + attempt.total_unanswered;
+  const pct = answered > 0 ? Math.round((attempt.total_correct / answered) * 100) : 0;
+  const completedOn = new Date(attempt.completed_at).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
+
+  return (
+    <div className="mt-auto space-y-3">
+      <div className="flex items-center gap-2 rounded-xl bg-emerald-50 px-3 py-2 text-sm text-emerald-800">
+        <CheckCircle2 className="h-4 w-4 shrink-0" />
+        <span>
+          Completed {completedOn} · <span className="font-semibold">{attempt.total_correct}/{answered} ({pct}%)</span>
+        </span>
+      </div>
+
+      {isConfirming ? (
+        <div className="rounded-xl border border-amber-200 bg-amber-50 p-3">
+          <p className="text-sm text-amber-900 mb-3">Start a new timed attempt? Your previous result stays saved.</p>
+          <div className="flex gap-2">
+            <button
+              onClick={onRetake}
+              className="flex-1 py-2 text-sm font-semibold bg-violet-600 hover:bg-violet-700 text-white rounded-lg transition-colors"
+            >
+              Yes, retake
+            </button>
+            <button
+              onClick={onCancelRetake}
+              className="flex-1 py-2 text-sm font-semibold border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 rounded-lg transition-colors"
+            >
+              Cancel
+            </button>
+          </div>
+        </div>
+      ) : (
+        <div className="flex gap-2">
+          <button
+            onClick={onReview}
+            className="flex-1 flex items-center justify-center gap-2 py-2.5 text-sm font-semibold bg-violet-600 hover:bg-violet-700 text-white rounded-xl transition-colors"
+          >
+            <Eye className="w-4 h-4" /> Review answers
+          </button>
+          {canRetake && (
+            <button
+              onClick={onAskRetake}
+              disabled={isStarting}
+              className="flex-1 flex items-center justify-center gap-2 py-2.5 text-sm font-semibold border border-slate-200 text-slate-600 hover:border-violet-300 hover:text-violet-600 disabled:opacity-60 rounded-xl transition-colors"
+            >
+              <RotateCcw className="w-4 h-4" /> {isStarting ? 'Starting…' : 'Retake'}
+            </button>
+          )}
+        </div>
+      )}
+    </div>
   );
 };

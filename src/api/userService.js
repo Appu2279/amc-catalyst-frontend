@@ -144,5 +144,5 @@ export const submitPaymentClaim = (id, { utr, amount_claimed, screenshot }) => {
 export const applyReferralCode = (code) => axiosInstance.post('/me/referral/apply', { code });
 
 // The flashcards deck. Every signed-in student gets the outline; cards come
-// back only for free topics unless their plan includes Flashcards.
+// back only for free samples unless their plan includes Flashcards.
 export const getFlashcardDeck = () => axiosInstance.get('/flashcards');

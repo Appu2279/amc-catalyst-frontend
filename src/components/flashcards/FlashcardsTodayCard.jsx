@@ -2,7 +2,7 @@ import React, { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { Flame, Layers, ArrowRight, CheckCircle2 } from 'lucide-react';
 import { ProgressRing } from './ProgressRing';
-import { DAILY_GOAL, loadProgress, getStreak, getTodayCount, getDueCards, getMinutesFor } from '@/utils/flashcardProgress';
+import { DAILY_GOAL, loadProgress, getStreak, getTodayCount, getDueCardIds, getMinutesFor } from '@/utils/flashcardProgress';
 
 /**
  * The flashcards nudge on the student Dashboard: streak, today's goal and how
@@ -10,18 +10,18 @@ import { DAILY_GOAL, loadProgress, getStreak, getTodayCount, getDueCards, getMin
  * the habit does not depend on remembering to open Flashcards.
  *
  * Reads the same browser-stored progress as the Flashcards page. The due
- * count here does not know which topics a lapsed plan has locked; the page
+ * count here does not know which cards a lapsed plan has locked; the page
  * itself leaves those out.
  */
 export const FlashcardsTodayCard = () => {
   const progress = useMemo(loadProgress, []);
   const streak = getStreak(progress);
   const todayCount = getTodayCount(progress);
-  const dueCount = getDueCards(progress).length;
+  const dueCount = getDueCardIds(progress).length;
   const isGoalMet = todayCount >= DAILY_GOAL;
 
   const action = dueCount > 0
-    ? { to: '/flashcards?session=due', label: `Review ${dueCount} due`, sub: `about ${getMinutesFor(dueCount)} min` }
+    ? { to: '/flashcards?session=daily', label: `Review ${dueCount} due`, sub: `about ${getMinutesFor(dueCount)} min` }
     : { to: '/flashcards', label: todayCount > 0 ? 'Keep going' : 'Start flashcards', sub: 'nothing due right now' };
 
   return (

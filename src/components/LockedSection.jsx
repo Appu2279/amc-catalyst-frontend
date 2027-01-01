@@ -203,13 +203,13 @@ export const LOCKED_COPY = {
   },
   flashcards: {
     section: 'flashcards',
-    title: '930+ flashcards covering every AMC learning point',
-    body: 'Question on the front, learning point on the back — with a flowchart for every topic.',
+    title: '1,000 AMC CAT MCQ flashcards',
+    body: 'Pearls, traps, exceptions, numbers and image challenges, with answers explained.',
     highlights: [
-      '50 subjects, 167 topics',
-      'Flowchart for every topic',
+      '22 subjects, 100 image challenges',
+      '56 clinical flowcharts',
       'Guideline updates flagged',
-      'Mark what you know, review the rest',
+      'Daily revision brings cards back on time',
     ],
   },
 };

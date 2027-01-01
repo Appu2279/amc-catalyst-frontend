@@ -122,7 +122,7 @@ const MembershipCard = () => {
   if (!subscriptions.length) {
     return (
       <Card title="Membership" subtitle="Your plan and how long it runs." icon={Crown}>
-        <div className="flex flex-col sm:flex-row sm:items-center gap-4 rounded-2xl bg-gradient-to-br from-slate-900 to-indigo-950 text-white px-5 py-4">
+        <div className="theme-fixed flex flex-col sm:flex-row sm:items-center gap-4 rounded-2xl bg-gradient-to-br from-slate-900 to-indigo-950 text-white px-5 py-4">
           <div className="flex items-start gap-3 flex-1">
             <Sparkles className="w-5 h-5 shrink-0 text-amber-300 mt-0.5" />
             <div>
@@ -489,7 +489,7 @@ export const Profile = () => {
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 p-6 sm:p-8 text-white shadow-xl"
+          className="theme-fixed relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 p-6 sm:p-8 text-white shadow-xl"
         >
           <div className="absolute -top-16 -right-10 w-64 h-64 bg-brand-violet/25 rounded-full blur-3xl pointer-events-none" />
           <div className="absolute -bottom-20 left-1/4 w-52 h-52 bg-amber-500/10 rounded-full blur-3xl pointer-events-none" />

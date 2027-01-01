@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
+import React, { createContext, useContext, useState, useLayoutEffect, useCallback } from 'react';
 import { Sun, Moon } from 'lucide-react';
 import { cn } from '@/utils/cn';
 
@@ -41,14 +41,15 @@ export const useTheme = () => {
 };
 
 /**
- * Applies the chosen theme to <html> while mounted. Only the public pages are
- * wrapped in this — the dashboard and admin aren't styled for dark yet, so
- * leaving one of these pages (unmount) always drops back to light.
+ * Applies the chosen theme to <html> while mounted. The public and student
+ * pages are wrapped in this; admin isn't styled for dark, so leaving for it
+ * (unmount) always drops back to light.
  */
 export const ThemeArea = ({ children }) => {
   const { theme } = useTheme();
 
-  useEffect(() => {
+  // Before paint, so switching between public and student pages doesn't flash.
+  useLayoutEffect(() => {
     const root = document.documentElement;
     root.classList.toggle('dark', theme === 'dark');
     return () => root.classList.remove('dark');

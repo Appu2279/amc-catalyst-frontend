@@ -132,7 +132,7 @@ export const App = () => (
           <Route path="/registration-success" element={<ThemeArea><RegistrationSuccess /></ThemeArea>} />
 
           {/* User dashboard */}
-          <Route element={<ProtectedRoute />}>
+          <Route element={<ThemeArea><ProtectedRoute /></ThemeArea>}>
             <Route path="/dashboard" element={<Dashboard />} />
             <Route path="/profile" element={<Profile />} />
             <Route path="/qbank" element={<QBank />} />

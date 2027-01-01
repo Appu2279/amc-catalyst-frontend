@@ -93,11 +93,11 @@ export const RouteMap = () => {
           <NoteViewer note={active} onBack={() => setActive(null)} backLabel="Back to Route Map" />
         </div>
       ) : (
-        <div className="min-h-full bg-slate-50 px-4 py-6 sm:px-6">
+        <div className="min-h-full bg-slate-50 dark:bg-transparent px-4 py-6 sm:px-6">
           <div className="mx-auto max-w-4xl space-y-6">
             <PathwayPageSwitch current="route-map" />
 
-            <div className="relative overflow-hidden rounded-3xl border border-indigo-900/50 bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 p-6 text-white shadow-xl sm:p-8">
+            <div className="theme-fixed relative overflow-hidden rounded-3xl border border-indigo-900/50 bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 p-6 text-white shadow-xl sm:p-8">
               <div className="pointer-events-none absolute right-0 top-0 h-72 w-72 rounded-full bg-amber-400/15 blur-3xl" />
               <span className="relative mb-3 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-bold text-amber-300">
                 <Route className="h-3.5 w-3.5" /> Route map

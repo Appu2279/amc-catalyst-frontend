@@ -28,7 +28,7 @@ export const ScoreDistribution = ({ distribution, highlightPercent = null }) => 
               className={`w-full max-w-10 rounded-t ${i === highlightBucket ? 'bg-violet-700' : 'bg-violet-400'}`}
               style={{ height: `${(d.count / max) * 85}%`, minHeight: d.count ? 2 : 0 }}
             />
-            <div className="pointer-events-none absolute bottom-full mb-1 hidden group-hover:block whitespace-nowrap rounded-md bg-slate-900 px-2 py-1 text-[11px] text-white z-10">
+            <div className="theme-fixed pointer-events-none absolute bottom-full mb-1 hidden group-hover:block whitespace-nowrap rounded-md bg-slate-900 px-2 py-1 text-[11px] text-white z-10">
               {d.from}–{d.to}%: {d.count} candidate{d.count === 1 ? '' : 's'}
               {i === highlightBucket ? ' · you' : ''}
             </div>
@@ -108,7 +108,7 @@ export const ReviewList = ({ questions, showMarking = true }) => {
             <button
               key={f.key}
               onClick={() => setFilter(f.key)}
-              className={`px-3 py-1 text-xs rounded-full border ${filter === f.key ? 'bg-slate-900 text-white border-slate-900' : 'border-slate-200 text-slate-600 hover:bg-slate-50'}`}
+              className={`px-3 py-1 text-xs rounded-full border ${filter === f.key ? 'bg-slate-900 text-white border-slate-900 dark:bg-brand-violet dark:border-brand-violet' : 'border-slate-200 text-slate-600 hover:bg-slate-50'}`}
             >
               {f.label} ({counts[f.key]})
             </button>

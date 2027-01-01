@@ -142,7 +142,7 @@ const OrderSummary = ({ course, audPrice, price, referenceCode }) => {
   const [isCopied, copy] = useCopy(referenceCode);
 
   return (
-    <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white shadow-xl">
+    <div className="theme-fixed relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white shadow-xl">
       <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-brand-violet/30 blur-3xl" />
 
       <div className="relative p-6">
@@ -288,7 +288,7 @@ const ReferralCodeBox = () => {
         <button
           type="submit"
           disabled={isApplying}
-          className="shrink-0 rounded-xl bg-slate-900 px-4 text-sm font-semibold text-white transition hover:bg-slate-800 disabled:opacity-50"
+          className="shrink-0 rounded-xl bg-slate-900 px-4 text-sm font-semibold text-white transition hover:bg-slate-800 dark:bg-brand-violet dark:hover:bg-brand-violet-hover disabled:opacity-50"
         >
           {isApplying ? 'Applying…' : 'Apply'}
         </button>
@@ -313,7 +313,8 @@ const UpiPanel = ({ uri }) => {
     <div id="panel-upi" role="tabpanel" aria-labelledby="tab-upi" className="mt-6">
       <div className="grid items-center gap-6 sm:grid-cols-[auto_1fr]">
         <div className="mx-auto rounded-3xl bg-gradient-to-br from-brand-violet to-indigo-600 p-1 shadow-lg shadow-brand-violet/20">
-          <div className="rounded-[1.25rem] bg-white p-4">
+          {/* White in both themes: scanners need the light border. */}
+          <div className="theme-fixed rounded-[1.25rem] bg-white p-4">
             {/* The QR encodes payee, exact amount and reference together, so
                 the buyer confirms rather than types — which is what stops the
                 short payments and unmatched transfers. */}

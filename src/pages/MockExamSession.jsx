@@ -149,7 +149,7 @@ export const MockExamSession = () => {
               <button
                 onClick={doSubmit}
                 disabled={submitting}
-                className="flex-1 py-2 bg-violet-600 hover:bg-violet-700 text-white rounded-xl text-sm font-semibold disabled:opacity-50"
+                className="flex-1 py-2 bg-violet-600 hover:bg-brand-violet-hover text-white rounded-xl text-sm font-semibold disabled:opacity-50"
               >
                 {submitting ? 'Submitting…' : 'Submit'}
               </button>
@@ -172,7 +172,7 @@ export const MockExamSession = () => {
           <button
             onClick={() => setShowConfirm(true)}
             disabled={submitting}
-            className="shrink-0 px-4 py-1.5 text-sm font-semibold bg-violet-600 hover:bg-violet-700 text-white rounded-lg transition-colors disabled:opacity-50"
+            className="shrink-0 px-4 py-1.5 text-sm font-semibold bg-violet-600 hover:bg-brand-violet-hover text-white rounded-lg transition-colors disabled:opacity-50"
           >
             Submit Test
           </button>

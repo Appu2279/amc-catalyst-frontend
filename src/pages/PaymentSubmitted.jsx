@@ -37,7 +37,7 @@ export const PaymentSubmitted = () => (
 
       <Link
         to="/dashboard"
-        className="mt-8 inline-flex items-center gap-2 rounded-xl bg-violet-600 px-5 py-3 text-sm font-bold text-white transition hover:bg-violet-700"
+        className="mt-8 inline-flex items-center gap-2 rounded-xl bg-violet-600 px-5 py-3 text-sm font-bold text-white transition hover:bg-brand-violet-hover"
       >
         Go to dashboard
         <ArrowRight className="h-4 w-4" />

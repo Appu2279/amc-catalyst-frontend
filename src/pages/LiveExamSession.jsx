@@ -188,7 +188,7 @@ export const LiveExamSession = () => {
               <button onClick={() => setShowConfirm(false)} disabled={submitting} className="flex-1 py-2 border border-slate-200 rounded-xl text-sm text-slate-700 hover:bg-slate-50">
                 Keep going
               </button>
-              <button onClick={doSubmit} disabled={submitting} className="flex-1 py-2 bg-violet-600 hover:bg-violet-700 text-white rounded-xl text-sm font-semibold disabled:opacity-50">
+              <button onClick={doSubmit} disabled={submitting} className="flex-1 py-2 bg-violet-600 hover:bg-brand-violet-hover text-white rounded-xl text-sm font-semibold disabled:opacity-50">
                 {submitting ? 'Submitting…' : 'Finish exam'}
               </button>
             </div>
@@ -208,7 +208,7 @@ export const LiveExamSession = () => {
           <button
             onClick={() => setShowConfirm(true)}
             disabled={submitting}
-            className="shrink-0 px-4 py-1.5 text-sm font-semibold bg-violet-600 hover:bg-violet-700 text-white rounded-lg disabled:opacity-50"
+            className="shrink-0 px-4 py-1.5 text-sm font-semibold bg-violet-600 hover:bg-brand-violet-hover text-white rounded-lg disabled:opacity-50"
           >
             Finish
           </button>
@@ -229,7 +229,7 @@ export const LiveExamSession = () => {
               </p>
               <button
                 onClick={() => setShowConfirm(true)}
-                className="mt-6 px-6 py-3 bg-violet-600 hover:bg-violet-700 text-white rounded-xl text-sm font-semibold"
+                className="mt-6 px-6 py-3 bg-violet-600 hover:bg-brand-violet-hover text-white rounded-xl text-sm font-semibold"
               >
                 Finish exam
               </button>
@@ -298,7 +298,7 @@ export const LiveExamSession = () => {
                 <button
                   onClick={() => lockInAndContinue(selectedOptionId)}
                   disabled={isSaving || selectedOptionId == null}
-                  className="flex items-center gap-2 px-5 py-2.5 bg-violet-600 hover:bg-violet-700 text-white rounded-xl text-sm font-semibold disabled:opacity-40"
+                  className="flex items-center gap-2 px-5 py-2.5 bg-violet-600 hover:bg-brand-violet-hover text-white rounded-xl text-sm font-semibold disabled:opacity-40"
                 >
                   {isSaving ? <Loader2 className="w-4 h-4 animate-spin" /> : null}
                   {currentIdx === questions.length - 1 ? 'Submit answer' : 'Submit & next'}

@@ -70,7 +70,7 @@ export const MockExamResult = () => {
   return (
     <DashboardLayout active="mock-exam">
       <Lightbox src={lightboxSrc} onClose={() => setLightboxSrc(null)} />
-      <div className="min-h-screen bg-slate-50 py-6 px-4">
+      <div className="min-h-screen bg-slate-50 dark:bg-transparent py-6 px-4">
         <div className="max-w-3xl mx-auto space-y-6">
 
           {/* ── Score card ──────────────────────────────────────────────────── */}

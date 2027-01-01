@@ -25,7 +25,7 @@ export const FlashcardsTodayCard = () => {
     : { to: '/flashcards', label: todayCount > 0 ? 'Keep going' : 'Start flashcards', sub: 'nothing due right now' };
 
   return (
-    <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-violet-600 via-indigo-600 to-brand-blue text-white p-5 shadow-md">
+    <div className="theme-fixed relative overflow-hidden rounded-2xl bg-gradient-to-br from-violet-600 via-indigo-600 to-brand-blue text-white p-5 shadow-md">
       <div className="absolute -top-12 -right-8 w-44 h-44 rounded-full bg-white/10 blur-2xl pointer-events-none" />
       <div className="relative flex flex-wrap items-center gap-x-6 gap-y-4">
         <div className="flex items-center gap-2.5">

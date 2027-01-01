@@ -248,12 +248,12 @@ const PathwayCard = ({ pathway }) => {
 
 export const RegistrationPathway = () => (
   <DashboardLayout active="registration">
-    <div className="min-h-full bg-slate-50 py-6 px-4 sm:px-6">
+    <div className="min-h-full bg-slate-50 dark:bg-transparent py-6 px-4 sm:px-6">
       <div className="max-w-6xl mx-auto space-y-6">
         <PathwayPageSwitch current="registration" />
 
         {/* ── Hero header ──────────────────────────────────────────────── */}
-        <div className="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white rounded-3xl p-6 sm:p-8 border border-indigo-900/50 shadow-xl relative overflow-hidden">
+        <div className="theme-fixed bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white rounded-3xl p-6 sm:p-8 border border-indigo-900/50 shadow-xl relative overflow-hidden">
           <div className="absolute top-0 right-0 w-72 h-72 bg-brand-violet/20 rounded-full blur-3xl pointer-events-none" />
           <div className="absolute bottom-0 left-1/4 w-56 h-56 bg-blue-500/10 rounded-full blur-2xl pointer-events-none" />
 

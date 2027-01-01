@@ -112,7 +112,7 @@ const Book = ({ note, onOpen, locked, isNew }) => (
         className="w-full h-full object-cover"
       />
     ) : (
-      <div className={`absolute inset-0 bg-gradient-to-b ${colorFor(note.id)}`}>
+      <div className={`theme-fixed absolute inset-0 bg-gradient-to-b ${colorFor(note.id)}`}>
         <div className="absolute inset-x-4 top-1/2 -translate-y-1/2 border-t border-b border-white/20 py-4">
           <BookOpen className="w-8 h-8 text-white/70 mx-auto" />
         </div>
@@ -141,12 +141,12 @@ const Book = ({ note, onOpen, locked, isNew }) => (
     )}
     <div className="absolute top-2.5 right-2.5 flex flex-col items-end gap-1.5">
       {isNew && (
-        <span className="inline-flex items-center gap-0.5 rounded bg-amber-400 px-2 py-0.5 text-[10px] font-bold text-slate-900 shadow">
+        <span className="inline-flex items-center gap-0.5 rounded theme-fixed bg-amber-400 px-2 py-0.5 text-[10px] font-bold text-slate-900 shadow">
           <Sparkles className="w-2.5 h-2.5" /> NEW
         </span>
       )}
       {locked && (
-        <div className="w-6 h-6 rounded-full bg-slate-900/80 backdrop-blur flex items-center justify-center shadow">
+        <div className="theme-fixed w-6 h-6 rounded-full bg-slate-900/80 backdrop-blur flex items-center justify-center shadow">
           <Lock className="w-3 h-3 text-white" />
         </div>
       )}
@@ -244,10 +244,10 @@ export const Notes = () => {
           <NoteViewer note={active} onBack={() => setActive(null)} />
         </div>
       ) : (
-        <div className="min-h-full bg-gradient-to-b from-stone-100 to-stone-200/70 py-6 px-4 sm:px-6">
+        <div className="min-h-full bg-gradient-to-b from-stone-100 to-stone-200/70 dark:from-transparent dark:to-transparent py-6 px-4 sm:px-6">
           <div className="max-w-6xl mx-auto space-y-7">
             {/* ── Hero header ──────────────────────────────────────────────── */}
-            <div className="bg-gradient-to-r from-stone-950 via-[#231206] to-stone-950 text-white rounded-3xl p-6 sm:p-8 border border-amber-900/40 shadow-xl relative overflow-hidden">
+            <div className="theme-fixed bg-gradient-to-r from-stone-950 via-[#231206] to-stone-950 text-white rounded-3xl p-6 sm:p-8 border border-amber-900/40 shadow-xl relative overflow-hidden">
               <div className="absolute top-0 right-0 w-72 h-72 bg-amber-600/20 rounded-full blur-3xl pointer-events-none" />
               <div className="absolute bottom-0 left-1/4 w-56 h-56 bg-orange-700/10 rounded-full blur-2xl pointer-events-none" />
               {/* Faint vertical "spine" ruling in the background, echoing a shelf */}
@@ -350,7 +350,7 @@ export const Notes = () => {
                     </div>
                     <Link
                       to="/pricing"
-                      className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg bg-amber-600 px-4 py-1.5 text-sm font-bold text-white shadow-sm shadow-amber-600/25 transition hover:bg-amber-700"
+                      className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg bg-amber-600 px-4 py-1.5 text-sm font-bold text-white shadow-sm shadow-amber-600/25 transition hover:bg-amber-700 dark:hover:bg-amber-600"
                     >
                       Unlock the shelf
                       <ArrowRight className="h-3.5 w-3.5" />

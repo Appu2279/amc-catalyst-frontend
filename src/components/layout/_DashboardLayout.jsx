@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useAuth } from '@/context/AuthContext';
+import { ThemeToggle } from '@/context/ThemeContext';
 import {
   LayoutDashboard,
   UndoDotIcon,
@@ -90,7 +91,7 @@ export const DashboardLayout = ({ children, active, collapseNav = false }) => {
     active === item.key || location.pathname === item.to || !!item.children?.some((child) => child.key === active);
 
   return (
-    <div className="flex h-dvh bg-slate-50">
+    <div className="flex h-dvh bg-slate-50 font-poppins dark:bg-(--background)">
       {/* Sidebar */}
       <aside
         className={`hidden bg-white border-r border-slate-200 md:flex flex-col transition-[width] duration-200 ease-out ${
@@ -145,14 +146,14 @@ export const DashboardLayout = ({ children, active, collapseNav = false }) => {
                   } ${
                     current
                       // With sub-items showing, the highlight goes on the sub-item instead.
-                      ? `text-brand-violet font-bold ${hasChildren ? '' : 'bg-brand-violet/10'}`
+                      ? `text-brand-violet dark:text-violet-700 font-bold ${hasChildren ? '' : 'bg-brand-violet/10'}`
                       : 'text-slate-600 hover:bg-slate-100/80 hover:text-slate-900 font-medium'
                   }`}
                 >
                   <div className="flex items-center min-w-0">
                     <Icon
                       className={`w-5 h-5 shrink-0 ${collapsed ? '' : 'mr-3'} ${
-                        current ? 'text-brand-violet' : 'text-slate-400 group-hover:text-slate-600'
+                        current ? 'text-brand-violet dark:text-violet-700' : 'text-slate-400 group-hover:text-slate-600'
                       }`}
                     />
                     {!collapsed && <span className="text-sm truncate">{item.label}</span>}
@@ -180,7 +181,7 @@ export const DashboardLayout = ({ children, active, collapseNav = false }) => {
                           aria-current={isChildCurrent ? 'page' : undefined}
                           className={`block rounded-lg px-3 py-2 text-sm transition-colors ${
                             isChildCurrent
-                              ? 'bg-brand-violet/10 font-bold text-brand-violet'
+                              ? 'bg-brand-violet/10 font-bold text-brand-violet dark:text-violet-700'
                               : 'font-medium text-slate-500 hover:bg-slate-100/80 hover:text-slate-900'
                           }`}
                         >
@@ -213,7 +214,7 @@ export const DashboardLayout = ({ children, active, collapseNav = false }) => {
       {/* Main Content */}
       <main className="flex-1 flex flex-col overflow-y-auto">
         {/* Header */}
-        <header className="bg-white border-b border-slate-200 h-16 flex items-center justify-between px-4 sm:px-8">
+        <header className="bg-white border-b border-slate-200 h-16 shrink-0 flex items-center justify-between px-4 sm:px-8">
           <div className="flex items-center flex-1">
             <div className="relative w-full max-w-md">
               <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
@@ -227,6 +228,7 @@ export const DashboardLayout = ({ children, active, collapseNav = false }) => {
             </div>
           </div>
           <div className="flex items-center space-x-3 sm:space-x-4">
+            <ThemeToggle className="ml-2" />
             <Link
               to="/profile"
               title="Edit profile"
@@ -249,7 +251,7 @@ export const DashboardLayout = ({ children, active, collapseNav = false }) => {
       </main>
 
       {/* Mobile & Tablet Bottom Navigation Bar */}
-      <nav className="md:hidden fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-md border-t border-slate-200/90 z-50 px-2 py-1 shadow-lg">
+      <nav className="md:hidden fixed bottom-0 left-0 right-0 bg-white/95 dark:bg-(--surface) backdrop-blur-md border-t border-slate-200/90 z-50 px-2 py-1 shadow-lg">
         <div className="flex items-center justify-around h-14 max-w-md mx-auto">
           {navItems.filter((item) => !item.desktopOnly).map((item) => {
             const Icon = item.icon;
@@ -259,7 +261,7 @@ export const DashboardLayout = ({ children, active, collapseNav = false }) => {
                 key={item.key}
                 to={item.to}
                 className={`relative flex flex-col items-center justify-center flex-1 min-w-0 py-1 px-1 rounded-xl transition-all ${
-                  current ? 'text-brand-violet font-bold' : 'text-slate-500 hover:text-slate-800'
+                  current ? 'text-brand-violet dark:text-violet-700 font-bold' : 'text-slate-500 hover:text-slate-800'
                 }`}
               >
                 <Icon className={`w-5 h-5 ${current ? 'stroke-[2.5]' : 'stroke-2'}`} />

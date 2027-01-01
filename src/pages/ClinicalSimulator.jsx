@@ -70,7 +70,7 @@ export const ClinicalSimulator = () => {
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex flex-col bg-[#0a0d14]">
+    <div className="theme-fixed fixed inset-0 z-50 flex flex-col bg-[#0a0d14]">
       <Bar />
       {html ? (
         <iframe

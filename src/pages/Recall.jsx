@@ -16,7 +16,7 @@ const DIFFICULTIES = ['', 'easy', 'medium', 'hard'];
 const diffLabel = (d) => d === '' ? 'All' : d.charAt(0).toUpperCase() + d.slice(1);
 const diffColor = (d, active) => {
   if (!active) return 'bg-white text-slate-600 border-slate-200 hover:border-slate-400';
-  const map = { '': 'bg-slate-800 text-white border-slate-800', easy: 'bg-green-600 text-white border-green-600', medium: 'bg-amber-500 text-white border-amber-500', hard: 'bg-red-600 text-white border-red-600' };
+  const map = { '': 'bg-slate-800 text-white border-slate-800 dark:bg-brand-violet dark:border-brand-violet', easy: 'bg-green-600 text-white border-green-600', medium: 'bg-amber-500 text-white border-amber-500', hard: 'bg-red-600 text-white border-red-600' };
   return map[d] ?? 'bg-brand-blue text-white border-brand-blue';
 };
 
@@ -370,7 +370,7 @@ export const Recall = () => {
                 <button
                   onClick={handleStartOver}
                   disabled={resetting}
-                  className="flex-1 px-2 py-1.5 text-xs font-medium rounded-lg bg-red-600 text-white hover:bg-red-700 transition-colors disabled:opacity-50"
+                  className="flex-1 px-2 py-1.5 text-xs font-medium rounded-lg bg-red-600 text-white hover:bg-red-700 dark:hover:bg-red-600 transition-colors disabled:opacity-50"
                 >
                   {resetting ? 'Clearing…' : 'Yes, start over'}
                 </button>
@@ -418,7 +418,7 @@ export const Recall = () => {
     return (
       <DashboardLayout active="recall">
         {showingSamples && <SampleBanner count={samples.recall} noun="questions" />}
-        <div className="min-h-full bg-slate-50 py-6 px-4">
+        <div className="min-h-full bg-slate-50 dark:bg-transparent py-6 px-4">
           <div className="max-w-5xl mx-auto">
             <div className="mb-6">
               <h1 className="text-2xl font-bold text-slate-900">Recall Practice</h1>
@@ -513,7 +513,7 @@ export const Recall = () => {
                       {hasAccess ? (
                         <button
                           onClick={() => setBatchId(b.id)}
-                          className="mt-auto w-full flex items-center justify-center gap-2 py-2.5 text-sm font-semibold bg-violet-600 hover:bg-violet-700 text-white rounded-xl transition-colors"
+                          className="mt-auto w-full flex items-center justify-center gap-2 py-2.5 text-sm font-semibold bg-violet-600 hover:bg-brand-violet-hover text-white rounded-xl transition-colors"
                         >
                           {complete ? 'Review answers' : done > 0 ? 'Continue' : 'Start practising'}
                           <ArrowRight className="w-4 h-4" />
@@ -556,7 +556,7 @@ export const Recall = () => {
         </aside> */}
 
         {/* ── Main ────────────────────────────────────────────────────────── */}
-        <div className="flex-1 flex flex-col overflow-hidden bg-slate-50">
+        <div className="flex-1 flex flex-col overflow-hidden bg-slate-50 dark:bg-transparent">
 
           {/* Mobile header */}
           <div className="md:hidden flex items-center justify-between px-4 py-3 bg-white border-b border-slate-200">
@@ -675,7 +675,7 @@ export const Recall = () => {
                           <button
                             onClick={handleStartOver}
                             disabled={resetting}
-                            className="px-2 py-1 text-[11px] font-medium rounded-md bg-red-600 text-white hover:bg-red-700 transition-colors disabled:opacity-50"
+                            className="px-2 py-1 text-[11px] font-medium rounded-md bg-red-600 text-white hover:bg-red-700 dark:hover:bg-red-600 transition-colors disabled:opacity-50"
                           >
                             {resetting ? 'Clearing…' : 'Yes, start over'}
                           </button>
@@ -708,7 +708,7 @@ export const Recall = () => {
                     <button
                       onClick={() => setIsGridOpen((v) => !v)}
                       className={`flex items-center gap-1 px-2 py-1 text-[11px] font-medium rounded-md border transition-colors ${
-                        isGridOpen ? 'bg-slate-800 text-white border-slate-800' : 'border-slate-200 text-slate-600 hover:bg-slate-50'
+                        isGridOpen ? 'bg-slate-800 text-white border-slate-800 dark:bg-brand-violet dark:border-brand-violet' : 'border-slate-200 text-slate-600 hover:bg-slate-50'
                       }`}
                     >
                       <LayoutGrid className="w-3 h-3" />
@@ -934,7 +934,7 @@ export const Recall = () => {
                     <button
                       onClick={() => go(1)}
                       disabled={!checked || nextIdx === -1}
-                      className="px-5 py-2 text-sm font-semibold bg-slate-900 hover:bg-slate-800 disabled:bg-slate-200 disabled:text-slate-400 disabled:cursor-not-allowed text-white rounded-xl transition-colors"
+                      className="px-5 py-2 text-sm font-semibold bg-slate-900 hover:bg-slate-800 dark:bg-brand-violet dark:hover:bg-brand-violet-hover dark:disabled:bg-slate-200 disabled:bg-slate-200 disabled:text-slate-400 disabled:cursor-not-allowed text-white rounded-xl transition-colors"
                     >
                       Next Question
                     </button>

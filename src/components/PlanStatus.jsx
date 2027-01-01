@@ -48,7 +48,7 @@ const Banner = ({ tone, icon: Icon, children, action }) => {
 const BuyLink = ({ label = 'See plans' }) => (
   <Link
     to="/pricing"
-    className="shrink-0 rounded-xl bg-violet-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-violet-700"
+    className="shrink-0 rounded-xl bg-violet-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-brand-violet-hover"
   >
     {label}
   </Link>

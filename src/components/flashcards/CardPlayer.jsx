@@ -12,9 +12,9 @@ import { LEVEL_LABELS, getCardImageSrc, getCategoryStyle } from './cardStyles';
 const DIFFICULT_REPEAT_GAP = 6;
 
 const GRADE_BUTTONS = [
-  { grade: GRADES.KNOW, label: 'Know', icon: Check, className: 'bg-emerald-600 hover:bg-emerald-700' },
-  { grade: GRADES.REVISE, label: 'Need revision', icon: RotateCcw, className: 'bg-amber-600 hover:bg-amber-700' },
-  { grade: GRADES.DIFFICULT, label: 'Difficult', icon: Flame, className: 'bg-rose-600 hover:bg-rose-700' },
+  { grade: GRADES.KNOW, label: 'Know', icon: Check, className: 'bg-emerald-600 hover:bg-emerald-700 dark:hover:bg-emerald-600' },
+  { grade: GRADES.REVISE, label: 'Need revision', icon: RotateCcw, className: 'bg-amber-600 hover:bg-amber-700 dark:hover:bg-amber-600' },
+  { grade: GRADES.DIFFICULT, label: 'Difficult', icon: Flame, className: 'bg-rose-600 hover:bg-rose-700 dark:hover:bg-rose-600' },
 ];
 
 const ANSWER_SECTIONS = [

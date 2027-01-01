@@ -38,7 +38,7 @@ const TodayPanel = ({ progress, dueCount, newCount, onStartDaily }) => {
   const sessionSize = dueCount + newCount;
 
   return (
-    <section className="flex flex-wrap items-center gap-x-8 gap-y-5 rounded-2xl bg-gradient-to-br from-violet-600 via-indigo-600 to-brand-blue p-5 text-white md:p-6">
+    <section className="theme-fixed flex flex-wrap items-center gap-x-8 gap-y-5 rounded-2xl bg-gradient-to-br from-violet-600 via-indigo-600 to-brand-blue p-5 text-white md:p-6">
       <div className="flex items-center gap-3">
         <Flame className={`h-8 w-8 ${streak > 0 ? 'fill-amber-300/40 text-amber-300' : 'text-white/60'}`} />
         <p><span className="block text-2xl font-black leading-none tabular-nums">{streak}</span><span className="text-xs text-white/80">day streak</span></p>

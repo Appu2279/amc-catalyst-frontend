@@ -41,7 +41,7 @@ const GuidelineCard = ({ doc, locked, onOpen }) => (
     ) : (
       <button
         onClick={() => onOpen(doc)}
-        className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-xl bg-teal-700 px-4 py-2 text-sm font-bold text-white shadow-sm transition hover:bg-teal-800"
+        className="theme-fixed inline-flex shrink-0 items-center justify-center gap-1.5 rounded-xl bg-teal-700 px-4 py-2 text-sm font-bold text-white shadow-sm transition hover:bg-teal-800"
       >
         <BookOpenCheck className="h-4 w-4" /> Read
       </button>
@@ -80,9 +80,9 @@ export const GuidelineUpdates = () => {
           <NoteViewer note={active} onBack={() => setActive(null)} backLabel="Back to Guideline Updates" />
         </div>
       ) : (
-        <div className="min-h-full bg-slate-50 px-4 py-6 sm:px-6">
+        <div className="min-h-full bg-slate-50 dark:bg-transparent px-4 py-6 sm:px-6">
           <div className="mx-auto max-w-4xl space-y-6">
-            <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-teal-900 via-teal-800 to-slate-900 p-6 text-white shadow-xl sm:p-8">
+            <div className="theme-fixed relative overflow-hidden rounded-3xl bg-gradient-to-r from-teal-900 via-teal-800 to-slate-900 p-6 text-white shadow-xl sm:p-8">
               <div className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-teal-400/20 blur-3xl" />
               <div className="relative">
                 <span className="mb-3 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-bold text-teal-200">
@@ -106,7 +106,7 @@ export const GuidelineUpdates = () => {
                 </p>
                 <Link
                   to="/pricing"
-                  className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg bg-teal-700 px-4 py-1.5 text-sm font-bold text-white transition hover:bg-teal-800"
+                  className="theme-fixed inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg bg-teal-700 px-4 py-1.5 text-sm font-bold text-white transition hover:bg-teal-800"
                 >
                   See plans <ArrowRight className="h-3.5 w-3.5" />
                 </Link>

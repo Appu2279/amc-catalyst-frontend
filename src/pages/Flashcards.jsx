@@ -196,7 +196,7 @@ export const Flashcards = () => {
             key={label}
             onClick={() => setSearchParams(key ? { view: key } : {})}
             aria-current={view === key ? 'page' : undefined}
-            className={`shrink-0 rounded-lg px-3 py-1.5 text-sm font-semibold ${view === key ? 'bg-slate-900 text-white' : 'text-slate-600 hover:bg-slate-100'}`}
+            className={`shrink-0 rounded-lg px-3 py-1.5 text-sm font-semibold ${view === key ? 'bg-slate-900 text-white dark:bg-brand-violet' : 'text-slate-600 hover:bg-slate-100'}`}
           >
             {label}
           </button>

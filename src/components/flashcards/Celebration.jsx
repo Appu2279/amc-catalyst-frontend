@@ -48,7 +48,7 @@ export const Celebration = ({ message, onDone }) => {
   return (
     <div className="fixed inset-0 z-[60] pointer-events-none" role="status" aria-live="polite">
       <div ref={confettiRef} className="absolute inset-0 overflow-hidden" />
-      <div className="absolute top-24 left-1/2 -translate-x-1/2 px-5 py-3 rounded-2xl bg-slate-900 text-white text-sm font-bold shadow-2xl text-center w-max max-w-[90vw]">
+      <div className="theme-fixed absolute top-24 left-1/2 -translate-x-1/2 px-5 py-3 rounded-2xl bg-slate-900 text-white text-sm font-bold shadow-2xl text-center w-max max-w-[90vw]">
         {message}
       </div>
     </div>

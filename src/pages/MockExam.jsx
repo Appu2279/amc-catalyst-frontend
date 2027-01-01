@@ -63,7 +63,7 @@ export const MockExam = () => {
   // page only closes when there is not even one.
   return (
     <DashboardLayout active="mock-exam">
-      <div className="min-h-screen bg-slate-50 py-6 px-4">
+      <div className="min-h-screen bg-slate-50 dark:bg-transparent py-6 px-4">
         <div className="max-w-5xl mx-auto">
 
           <div className="mb-6">
@@ -159,7 +159,7 @@ export const MockExam = () => {
                   {inProgress ? (
                     <button
                       onClick={() => navigate(`/mock-exam/${test.id}/attempt/${inProgress.id}`)}
-                      className="mt-auto w-full flex items-center justify-center gap-2 py-2.5 text-sm font-semibold bg-violet-600 hover:bg-violet-700 text-white rounded-xl transition-colors"
+                      className="mt-auto w-full flex items-center justify-center gap-2 py-2.5 text-sm font-semibold bg-violet-600 hover:bg-brand-violet-hover text-white rounded-xl transition-colors"
                     >
                       Continue Test <ArrowRight className="w-4 h-4" />
                     </button>
@@ -181,7 +181,7 @@ export const MockExam = () => {
                     <button
                       onClick={() => handleStart(test)}
                       disabled={starting === test.id}
-                      className="mt-auto w-full flex items-center justify-center gap-2 py-2.5 text-sm font-semibold bg-violet-600 hover:bg-violet-700 disabled:opacity-60 text-white rounded-xl transition-colors"
+                      className="mt-auto w-full flex items-center justify-center gap-2 py-2.5 text-sm font-semibold bg-violet-600 hover:bg-brand-violet-hover disabled:opacity-60 text-white rounded-xl transition-colors"
                     >
                       {starting === test.id ? (
                         <><div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" /> Starting…</>
@@ -231,7 +231,7 @@ const CompletedAttempt = ({ attempt, canRetake, isConfirming, isStarting, onRevi
           <div className="flex gap-2">
             <button
               onClick={onRetake}
-              className="flex-1 py-2 text-sm font-semibold bg-violet-600 hover:bg-violet-700 text-white rounded-lg transition-colors"
+              className="flex-1 py-2 text-sm font-semibold bg-violet-600 hover:bg-brand-violet-hover text-white rounded-lg transition-colors"
             >
               Yes, retake
             </button>
@@ -247,7 +247,7 @@ const CompletedAttempt = ({ attempt, canRetake, isConfirming, isStarting, onRevi
         <div className="flex gap-2">
           <button
             onClick={onReview}
-            className="flex-1 flex items-center justify-center gap-2 py-2.5 text-sm font-semibold bg-violet-600 hover:bg-violet-700 text-white rounded-xl transition-colors"
+            className="flex-1 flex items-center justify-center gap-2 py-2.5 text-sm font-semibold bg-violet-600 hover:bg-brand-violet-hover text-white rounded-xl transition-colors"
           >
             <Eye className="w-4 h-4" /> Review answers
           </button>
